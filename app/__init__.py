@@ -98,9 +98,12 @@ def create_app(test_config=None):
         SECRET_KEY=os.environ.get("SECRET_KEY", "demo-only-not-a-secret"),
         DATABASE=os.environ.get("DATABASE", str(Path(app.instance_path) / "mawid.sqlite")),
         DEMO_MODE=os.environ.get("DEMO_MODE", "1") == "1",
-        # The public demo deployment takes no accounts and no real data. The
-        # same source runs as a real instance with PUBLIC_DEMO unset.
-        PUBLIC_DEMO=os.environ.get("PUBLIC_DEMO", "0") == "1",
+        # The public demo deployment takes no accounts and no real data. It is
+        # on by default on the hosting platform (which sets RENDER=true) and
+        # off when you run the source yourself, where signup works normally.
+        PUBLIC_DEMO=os.environ.get(
+            "PUBLIC_DEMO", "1" if os.environ.get("RENDER") else "0"
+        ) == "1",
     )
     if test_config:
         app.config.update(test_config)

@@ -54,8 +54,9 @@ Not real, and said plainly on the screens that touch them:
   signup buttons are hidden, every write is refused, and the backup download
   returns 403. It shows sample data, keeps nothing a visitor types, and its
   sample phone numbers are `0000 000 0000` placeholders that cannot be dialled.
-  It is not a place for real patients. The same source runs as a real instance
-  with `PUBLIC_DEMO` unset, where signup works normally.
+  It is not a place for real patients. `PUBLIC_DEMO` defaults to on when the app
+  runs on the hosting platform and off when you run the source yourself, so a
+  local instance signs up normally; set it explicitly to override either way.
 - **Not tax advice.** Country defaults are examples last checked December 2026
   (Egypt 14%, Saudi Arabia 15%, UAE 5%). The rate is editable per workspace, and
   a real deployment should confirm the current rate before relying on it. This
