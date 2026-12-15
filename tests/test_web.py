@@ -175,6 +175,14 @@ def test_the_demo_is_read_only(app):
         assert "Real Person" not in demo_client.get("/app/patients").get_data(as_text=True)
 
 
+def test_the_demo_opens_again_and_again(app):
+    """Visitors land on /demo repeatedly; the second visit must not crash."""
+    with app.test_client() as demo_client:
+        assert demo_client.get("/demo").status_code == 302
+        assert demo_client.get("/demo").status_code == 302
+        assert demo_client.get("/app").status_code == 200
+
+
 def test_the_demo_has_no_backup_download(app):
     with app.test_client() as demo_client:
         demo_client.get("/demo")

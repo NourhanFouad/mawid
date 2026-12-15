@@ -201,8 +201,10 @@ def create_app(test_config=None):
         db = db_module.get_db()
         from app.demo import DEMO_USER, seed_tenant
 
-        seed_tenant(db, None, today())
         user = auth.find_user(db, DEMO_USER)
+        if user is None:
+            seed_tenant(db, None, today())
+            user = auth.find_user(db, DEMO_USER)
         auth.sign_in(user)
         session["lang"] = "ar"
         return redirect(url_for("dashboard"))
