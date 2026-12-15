@@ -320,6 +320,9 @@ def create_app(test_config=None):
     @app.route("/app/bookings/new", methods=("GET", "POST"))
     @auth.needs("write")
     def new_booking():
+        if app.config["PUBLIC_DEMO"]:
+            flash("state.demo_view_only", "ok")
+            return redirect(url_for("bookings"))
         db = db_module.get_db()
         tenant_id = auth.tenant_id()
         branch_rows = clinic.branches(db, tenant_id, only_active=True)
@@ -409,6 +412,9 @@ def create_app(test_config=None):
     @app.route("/app/patients/new", methods=("GET", "POST"))
     @auth.needs("write")
     def new_patient():
+        if app.config["PUBLIC_DEMO"]:
+            flash("state.demo_view_only", "ok")
+            return redirect(url_for("patients"))
         if request.method == "POST":
             db = db_module.get_db()
             tenant_id = auth.tenant_id()

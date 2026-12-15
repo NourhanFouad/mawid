@@ -183,6 +183,27 @@ def test_the_demo_opens_again_and_again(app):
         assert demo_client.get("/app").status_code == 200
 
 
+def test_the_public_demo_closes_the_entry_forms(public_demo_app):
+    """No blank patient or booking form for a visitor to type real details into."""
+    with public_demo_app.test_client() as demo_client:
+        demo_client.get("/demo")
+        assert demo_client.get("/app/patients/new").status_code == 302
+        assert demo_client.get("/app/bookings/new").status_code == 302
+        assert demo_client.get("/app/patients/new").headers["Location"].endswith("/app/patients")
+        for path in ("/app/patients", "/app/bookings", "/app/calendar"):
+            html = demo_client.get(path).get_data(as_text=True)
+            assert "/app/patients/new" not in html
+            assert "/app/bookings/new" not in html
+
+
+def test_the_source_app_still_opens_the_entry_forms(app):
+    with app.test_client() as source_client:
+        source_client.get("/demo")
+        source_client.get("/lang/en")
+        assert source_client.get("/app/patients/new").status_code == 200
+        assert source_client.get("/app/bookings/new").status_code == 200
+
+
 def test_the_demo_has_no_backup_download(app):
     with app.test_client() as demo_client:
         demo_client.get("/demo")

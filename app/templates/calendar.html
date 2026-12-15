@@ -17,7 +17,7 @@
     <input type="date" name="day" value="{{ day.isoformat() }}">
     <button type="submit">{{ t('common.search') }}</button>
   </form>
-  <a class="btn" href="{{ url_for('new_booking') }}">{{ t('book.new') }}</a>
+  {% if not public_demo %}<a class="btn" href="{{ url_for('new_booking') }}">{{ t('book.new') }}</a>{% endif %}
 </div>
 
 <section class="card">

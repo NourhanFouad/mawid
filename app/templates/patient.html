@@ -6,7 +6,7 @@
 </div>
 {% if patient.notes %}<p class="fine">{{ patient.notes }}</p>{% endif %}
 <section class="card">
-  <div class="card-head"><h2>{{ t('patient.history') }}</h2><a class="muted" href="{{ url_for('new_booking') }}">{{ t('book.new') }}</a></div>
+  <div class="card-head"><h2>{{ t('patient.history') }}</h2>{% if not public_demo %}<a class="muted" href="{{ url_for('new_booking') }}">{{ t('book.new') }}</a>{% endif %}</div>
   {% if history %}
   <div class="table-wrap">
     <table>

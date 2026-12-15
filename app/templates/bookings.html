@@ -17,7 +17,7 @@
     <button type="submit">{{ t('common.search') }}</button>
   </form>
   <a class="btn ghost" href="{{ url_for('export_bookings') }}">{{ t('common.export') }}</a>
-  <a class="btn" href="{{ url_for('new_booking') }}">{{ t('book.new') }}</a>
+  {% if not public_demo %}<a class="btn" href="{{ url_for('new_booking') }}">{{ t('book.new') }}</a>{% endif %}
 </div>
 
 <section class="card">
