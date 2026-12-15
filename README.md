@@ -49,9 +49,13 @@ Not real, and said plainly on the screens that touch them:
 - **No payments are taken online.** A payment here is the front desk recording
   cash, card or transfer that already happened. No card is processed and no
   money moves through the app.
-- **The hosted demo is read-only and reseeds.** It shows sample data and keeps
-  nothing a visitor types, so it is safe to leave open; it is not a place for
-  real patients.
+- **The hosted demo is read-only, takes no accounts and reseeds.** On the public
+  deployment (`PUBLIC_DEMO=1`) `/signup` and `/login` redirect to the demo, the
+  signup buttons are hidden, every write is refused, and the backup download
+  returns 403. It shows sample data, keeps nothing a visitor types, and its
+  sample phone numbers are `0000 000 0000` placeholders that cannot be dialled.
+  It is not a place for real patients. The same source runs as a real instance
+  with `PUBLIC_DEMO` unset, where signup works normally.
 - **Not tax advice.** Country defaults are examples last checked December 2026
   (Egypt 14%, Saudi Arabia 15%, UAE 5%). The rate is editable per workspace, and
   a real deployment should confirm the current rate before relying on it. This

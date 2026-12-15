@@ -19,7 +19,11 @@
       <li>{{ t('land.f3') }}</li>
       <li>CSV, {{ t('nav.activity') }}</li>
     </ul>
+    {% if public_demo %}
+    <a class="btn {{ 'ghost' if key != 'starter' }}" href="{{ url_for('demo') }}">{{ t('common.try_demo') }}</a>
+    {% else %}
     <a class="btn {{ 'ghost' if key != 'starter' }}" href="{{ url_for('signup') }}">{{ t('nav.signup') }}</a>
+    {% endif %}
   </div>
   {% endfor %}
 </div>

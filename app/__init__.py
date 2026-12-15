@@ -98,6 +98,9 @@ def create_app(test_config=None):
         SECRET_KEY=os.environ.get("SECRET_KEY", "demo-only-not-a-secret"),
         DATABASE=os.environ.get("DATABASE", str(Path(app.instance_path) / "mawid.sqlite")),
         DEMO_MODE=os.environ.get("DEMO_MODE", "1") == "1",
+        # The public demo deployment takes no accounts and no real data. The
+        # same source runs as a real instance with PUBLIC_DEMO unset.
+        PUBLIC_DEMO=os.environ.get("PUBLIC_DEMO", "0") == "1",
     )
     if test_config:
         app.config.update(test_config)
@@ -163,6 +166,7 @@ def create_app(test_config=None):
             "today": today(),
             "statuses": clinic.STATUSES,
             "is_demo": demo_workspace(db_module.get_db(), user["tenant_id"]) if user else False,
+            "public_demo": app.config["PUBLIC_DEMO"],
         }
 
     # ---------- public ----------
@@ -202,6 +206,9 @@ def create_app(test_config=None):
 
     @app.route("/signup", methods=("GET", "POST"))
     def signup():
+        if app.config["PUBLIC_DEMO"]:
+            flash("state.demo_no_signup", "ok")
+            return redirect(url_for("demo"))
         if request.method == "POST":
             db = db_module.get_db()
             try:
@@ -235,6 +242,9 @@ def create_app(test_config=None):
 
     @app.route("/login", methods=("GET", "POST"))
     def login():
+        if app.config["PUBLIC_DEMO"]:
+            flash("state.demo_no_signup", "ok")
+            return redirect(url_for("demo"))
         db = db_module.get_db()
         if request.method == "POST":
             user = auth.check_login(db, request.form.get("username", ""), request.form.get("password", ""))

@@ -8,8 +8,12 @@
     <h1>{{ t('land.hero') }}</h1>
     <p class="lede">{{ t('land.lede') }}</p>
     <div class="hero-actions">
+      {% if public_demo %}
+      <a class="btn" href="{{ url_for('demo') }}">{{ t('common.try_demo') }}</a>
+      {% else %}
       <a class="btn" href="{{ url_for('signup') }}">{{ t('nav.signup') }}</a>
       <a class="btn ghost" href="{{ url_for('demo') }}">{{ t('common.try_demo') }}</a>
+      {% endif %}
     </div>
     <p class="fine">{{ t('common.no_card') }}</p>
   </div>

@@ -181,5 +181,37 @@ def test_the_demo_has_no_backup_download(app):
         assert demo_client.get("/app/backup").status_code == 403
 
 
+def test_the_public_demo_takes_no_new_accounts(public_demo_app):
+    with public_demo_app.test_client() as demo_client:
+        assert demo_client.get("/signup").status_code == 302
+        assert "/demo" in demo_client.get("/signup").headers["Location"]
+        assert demo_client.get("/login").status_code == 302
+        response = demo_client.post("/signup", data={"workspace": "Real Clinic",
+                                                     "username": "someone",
+                                                     "password": "password-1234"})
+        assert response.status_code == 302
+
+
+def test_the_public_demo_offers_no_signup_button(public_demo_app):
+    with public_demo_app.test_client() as demo_client:
+        html = demo_client.get("/").get_data(as_text=True)
+        assert "signup" not in html
+        assert "/demo" in html
+
+
+def test_the_source_app_still_opens_signup(app):
+    with app.test_client() as source_client:
+        assert source_client.get("/signup").status_code == 200
+
+
+def test_the_sample_phone_numbers_cannot_be_dialled(app):
+    with app.test_client() as demo_client:
+        demo_client.get("/demo")
+        demo_client.get("/lang/en")
+        html = demo_client.get("/app/patients").get_data(as_text=True)
+        assert "0100" not in html
+        assert "0000 000 0000" in html
+
+
 def test_health_says_ok(client):
     assert client.get("/health").get_json() == {"ok": True}

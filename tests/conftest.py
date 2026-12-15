@@ -22,6 +22,17 @@ def app():
 
 
 @pytest.fixture
+def public_demo_app():
+    """The public deployment: demo only, no accounts."""
+    handle, path = tempfile.mkstemp(suffix=".sqlite")
+    os.close(handle)
+    application = create_app({"DATABASE": path, "TESTING": True, "DEMO_MODE": True,
+                              "PUBLIC_DEMO": True, "SECRET_KEY": "test"})
+    yield application
+    os.unlink(path)
+
+
+@pytest.fixture
 def db(app):
     with app.app_context():
         yield db_module.get_db()

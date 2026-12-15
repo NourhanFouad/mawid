@@ -13,8 +13,8 @@ DEMO_WORKSPACE = "عيادة النيل | Nile Clinic"
 DEMO_USER = "demo"
 
 BRANCHES = [
-    ("فرع الدقي | Dokki", "١٤ شارع البطل، الدقي، القاهرة", "022 333 4455", "10:00", "20:00", 30),
-    ("فرع مدينة نصر | Nasr City", "٨ شارع عباس العقاد، مدينة نصر", "022 444 5566", "11:00", "21:00", 20),
+    ("فرع الدقي | Dokki", "١٤ شارع البطل، الدقي، القاهرة", "0000 000 000", "10:00", "20:00", 30),
+    ("فرع مدينة نصر | Nasr City", "٨ شارع عباس العقاد، مدينة نصر", "0000 000 000", "11:00", "21:00", 20),
 ]
 
 SERVICES = [
@@ -26,14 +26,14 @@ SERVICES = [
 ]
 
 PATIENTS = [
-    ("منى عبد الرحمن | Mona Abdelrahman", "0100 111 2233", "mona@example.com", ""),
-    ("أحمد سيد | Ahmed Sayed", "0100 222 3344", "", ""),
-    ("سلمى فتحي | Salma Fathy", "0100 333 4455", "salma@example.com", "حساسية من البنسلين"),
-    ("يوسف كامل | Youssef Kamel", "0100 444 5566", "", ""),
-    ("هدى مصطفى | Hoda Mostafa", "0100 555 6677", "", "ضغط مرتفع"),
-    ("كريم الشريف | Karim El Sherif", "0100 666 7788", "", ""),
-    ("نور حسن | Nour Hassan", "0100 777 8899", "nour@example.com", ""),
-    ("مريم عادل | Mariam Adel", "0100 888 9900", "", ""),
+    ("منى عبد الرحمن | Mona Abdelrahman", "0000 000 0000", "mona@example.com", ""),
+    ("أحمد سيد | Ahmed Sayed", "0000 000 0000", "", ""),
+    ("سلمى فتحي | Salma Fathy", "0000 000 0000", "salma@example.com", "حساسية من البنسلين"),
+    ("يوسف كامل | Youssef Kamel", "0000 000 0000", "", ""),
+    ("هدى مصطفى | Hoda Mostafa", "0000 000 0000", "", "ضغط مرتفع"),
+    ("كريم الشريف | Karim El Sherif", "0000 000 0000", "", ""),
+    ("نور حسن | Nour Hassan", "0000 000 0000", "nour@example.com", ""),
+    ("مريم عادل | Mariam Adel", "0000 000 0000", "", ""),
 ]
 
 # days from today, branch index, service index, patient index, hour:minute, status, paid fraction
@@ -70,7 +70,7 @@ def seed_tenant(db, tenant_id, as_of=None):
             tenant_id,
             {
                 "business_name": DEMO_WORKSPACE,
-                "phone": "022 333 4455",
+                "phone": "0000 000 000",
                 "address": "١٤ شارع البطل، الدقي، القاهرة",
                 "email": "hello@nileclinic.example",
                 "country": "EG",

@@ -39,7 +39,7 @@
         {% if user %}
         <span class="who">{{ business.business_name }}</span>
         <a class="link-quiet" href="{{ url_for('logout') }}">{{ t('nav.logout') }}</a>
-        {% else %}
+        {% elif not public_demo %}
         <a class="link-quiet" href="{{ url_for('login') }}">{{ t('nav.login') }}</a>
         <a class="btn small" href="{{ url_for('signup') }}">{{ t('nav.signup') }}</a>
         {% endif %}
