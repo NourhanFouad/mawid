@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t('cal.title') }}</h1>
+  <p>{{ date_label(day) }}</p>
+</div>
+
+<div class="filters">
+  <a class="btn ghost" href="{{ url_for('calendar_view', day=prev_day.isoformat(), branch=branch_id) }}">{{ t('cal.prev') }}</a>
+  <a class="btn ghost" href="{{ url_for('calendar_view', day=next_day.isoformat(), branch=branch_id) }}">{{ t('cal.next') }}</a>
+  <form method="get" class="search">
+    <select name="branch" onchange="this.form.submit()">
+      {% for row in branches %}
+      <option value="{{ row.id }}" {{ 'selected' if row.id == branch_id }}>{{ row.name }}</option>
+      {% endfor %}
+    </select>
+    <input type="date" name="day" value="{{ day.isoformat() }}">
+    <button type="submit">{{ t('common.search') }}</button>
+  </form>
+  <a class="btn" href="{{ url_for('new_booking') }}">{{ t('book.new') }}</a>
+</div>
+
+<section class="card">
+  {% if bookings %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('common.time') }}</th><th>{{ t('common.patient') }}</th><th>{{ t('common.service') }}</th><th>{{ t('common.status') }}</th><th class="right">{{ t('common.price') }}</th></tr></thead>
+      <tbody>
+        {% for row in bookings %}
+        <tr>
+          <td class="mono">{{ row.starts_at[11:] }}</td>
+          <td><a href="{{ url_for('booking_detail', booking_id=row.id) }}">{{ row.patient_name }}</a><span class="muted"> · {{ row.patient_phone }}</span></td>
+          <td>{{ row.service_name }} <span class="muted">{{ row.duration_minutes }} {{ t('common.minutes') }}</span></td>
+          <td><span class="badge {{ 'ok' if row.status == 'completed' else ('warn' if row.status in ('arrived', 'confirmed') else ('bad' if row.status == 'no_show' else '')) }}">{{ t('status.' + row.status) }}</span></td>
+          <td class="right mono">{{ money(row.price_cents) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">{{ t('cal.empty') }}</p>
+  {% endif %}
+</section>
+{% endblock %}

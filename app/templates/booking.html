@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t('book.detail') }} #{{ booking.id }}</h1>
+  <p><a href="{{ url_for('bookings') }}">{{ t('book.title') }}</a> · {{ date_label(booking.starts_at[:10]) }} {{ booking.starts_at[11:] }}</p>
+</div>
+
+<section class="card">
+  <div class="grid-3">
+    <div><span class="muted">{{ t('common.patient') }}</span><p><a href="{{ url_for('patient_detail', patient_id=booking.patient_id) }}">{{ booking.patient_name }}</a><br><span class="muted mono">{{ booking.patient_phone }}</span></p></div>
+    <div><span class="muted">{{ t('common.service') }}</span><p>{{ booking.service_name }}<br><span class="muted">{{ booking.duration_minutes }} {{ t('common.minutes') }}</span></p></div>
+    <div><span class="muted">{{ t('common.branch') }}</span><p>{{ booking.branch_name }}</p></div>
+    <div><span class="muted">{{ t('common.status') }}</span><p><span class="badge {{ 'ok' if booking.status == 'completed' else ('warn' if booking.status in ('arrived', 'confirmed') else ('bad' if booking.status == 'no_show' else '')) }}">{{ t('status.' + booking.status) }}</span></p></div>
+    <div><span class="muted">{{ t('common.price') }}</span><p class="mono">{{ money(booking.price_cents) }}</p></div>
+    <div><span class="muted">{{ t('common.balance') }}</span><p class="mono">{{ money(booking.price_cents - paid) }}</p></div>
+  </div>
+  {% if booking.note %}<p class="fine">{{ booking.note }}</p>{% endif %}
+</section>
+
+<section class="card no-print">
+  <div class="card-head"><h2>{{ t('book.actions') }}</h2></div>
+  <div class="filters">
+    {% for key in statuses if key not in ('cancelled', 'no_show') %}
+    <form method="post" action="{{ url_for('booking_status', booking_id=booking.id) }}">
+      <input type="hidden" name="status" value="{{ key }}">
+      <button type="submit" class="ghost" {{ 'disabled' if booking.status == key }}>{{ t('status.' + key) }}</button>
+    </form>
+    {% endfor %}
+    <form method="post" action="{{ url_for('booking_status', booking_id=booking.id) }}">
+      <input type="hidden" name="status" value="no_show">
+      <button type="submit" class="ghost">{{ t('status.no_show') }}</button>
+    </form>
+    <form method="post" action="{{ url_for('booking_status', booking_id=booking.id) }}">
+      <input type="hidden" name="status" value="cancelled">
+      <button type="submit" class="ghost">{{ t('status.cancelled') }}</button>
+    </form>
+  </div>
+</section>
+
+<section class="card no-print">
+  <div class="card-head"><h2>{{ t('book.payment') }}</h2></div>
+  <form method="post" action="{{ url_for('add_payment', booking_id=booking.id) }}" class="grid-3">
+    <label>{{ t('common.amount') }} <input name="amount" inputmode="decimal" placeholder="{{ '%.2f'|format((booking.price_cents - paid) / 100) }}" required></label>
+    <label>{{ t('common.method') }}
+      <select name="method">
+        {% for method in methods %}<option value="{{ method }}">{{ t('common.' + method) }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>{{ t('common.date') }} <input type="date" name="at" value="{{ today.isoformat() }}"></label>
+    <button type="submit">{{ t('common.save') }}</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ t('book.payments') }}</h2></div>
+  {% if payments %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('common.date') }}</th><th>{{ t('common.method') }}</th><th class="right">{{ t('common.amount') }}</th></tr></thead>
+      <tbody>
+        {% for row in payments %}
+        <tr><td class="mono">{{ row.at.replace('T', ' ') }}</td><td>{{ t('common.' + row.method) }}</td><td class="right mono">{{ money(row.amount_cents) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">{{ t('common.none') }}</p>{% endif %}
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ t('book.reminders') }}</h2><a class="muted" href="{{ url_for('reminders') }}">{{ t('reminder.title') }}</a></div>
+  {% if reminders %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('reminder.due') }}</th><th>{{ t('reminder.channel') }}</th><th>{{ t('reminder.state') }}</th></tr></thead>
+      <tbody>
+        {% for row in reminders %}
+        <tr><td class="mono">{{ row.due_at }}</td><td>{{ row.channel }}</td><td>{{ t('reminder.' + row.status) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">{{ t('reminder.none') }}</p>{% endif %}
+</section>
+{% endblock %}

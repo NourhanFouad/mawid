@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>{{ t('service.new') }}</h1></div>
+<section class="card">
+  <form method="post" class="grid-3">
+    <label>{{ t('common.service') }} <input name="name" value="{{ form.get('name', '') }}" required></label>
+    <label>{{ t('common.duration') }} <input name="duration_minutes" type="number" min="5" max="480" value="{{ form.get('duration_minutes', 30) }}" required></label>
+    <label>{{ t('common.price') }} <input name="price" inputmode="decimal" value="{{ form.get('price', '') }}" required></label>
+    <label>{{ t('common.notes') }} <input name="note" value="{{ form.get('note', '') }}"></label>
+    <button type="submit">{{ t('common.save') }}</button>
+  </form>
+</section>
+{% endblock %}

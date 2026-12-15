@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body_class %}marketing{% endblock %}
+{% block main_class %}marketing-page{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ t('app.tagline') }}</p>
+    <h1>{{ t('land.hero') }}</h1>
+    <p class="lede">{{ t('land.lede') }}</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('signup') }}">{{ t('nav.signup') }}</a>
+      <a class="btn ghost" href="{{ url_for('demo') }}">{{ t('common.try_demo') }}</a>
+    </div>
+    <p class="fine">{{ t('common.no_card') }}</p>
+  </div>
+  <div class="hero-shot">
+    <div class="shot-card">
+      <div class="shot-head"><span>{{ '10:00' }}</span><span class="badge ok">{{ t('status.completed') }}</span></div>
+      <div class="shot-row"><span>{{ 'كشف باطنة | Internal medicine' }}</span><span>400.00</span></div>
+      <div class="shot-head"><span>{{ '11:30' }}</span><span class="badge warn">{{ t('status.arrived') }}</span></div>
+      <div class="shot-row"><span>{{ 'تنظيف أسنان | Dental cleaning' }}</span><span>900.00</span></div>
+      <div class="shot-head"><span>{{ '13:00' }}</span><span class="badge">{{ t('status.confirmed') }}</span></div>
+      <div class="shot-row"><span>{{ 'كشف أطفال | Pediatric consult' }}</span><span>350.00</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <article><h2>{{ t('land.f1') }}</h2><p>{{ t('land.f1p') }}</p></article>
+  <article><h2>{{ t('land.f2') }}</h2><p>{{ t('land.f2p') }}</p></article>
+  <article><h2>{{ t('land.f3') }}</h2><p>{{ t('land.f3p') }}</p></article>
+</section>
+
+<section class="plans-strip">
+  <h2>{{ t('nav.billing') }}</h2>
+  <div class="plans">
+    {% for key, plan in plans.items() %}
+    <div class="plan {{ 'featured' if key == 'starter' }}">
+      <h3>{{ t('plan.' + key) }}</h3>
+      <p class="price">{{ t('common.free') if plan.price_cents == 0 else 'EGP %d'|format(plan.price_cents // 100) }}{% if plan.price_cents %} <span>{{ t('common.per_month') }}</span>{% endif %}</p>
+      <ul>
+        <li>{{ plan.branches }} {{ t('common.branches') }}</li>
+        <li>{{ plan.services }} {{ t('common.services') }}</li>
+        <li>{{ plan.bookings }} {{ t('common.bookings_month') }}</li>
+      </ul>
+      <a class="btn {{ 'ghost' if key != 'starter' }}" href="{{ url_for('pricing') }}">{{ t('land.see_plans') }}</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

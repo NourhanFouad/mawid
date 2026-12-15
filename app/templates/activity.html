@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>{{ t('nav.activity') }}</h1><p>{{ t('common.who_changed') }}</p></div>
+<section class="card">
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('activity.when') }}</th><th>{{ t('activity.who') }}</th><th>{{ t('activity.what') }}</th><th>{{ t('common.record') }}</th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td class="mono">{{ row.at.replace('T', ' ') }}</td>
+          <td>{{ row.username }}</td>
+          <td>{{ action_label(row.action) }}</td>
+          <td class="mono">{{ row.entity }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">{{ t('common.none') }}</p>{% endif %}
+</section>
+{% endblock %}

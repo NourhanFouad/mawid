@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>{{ t('patient.new') }}</h1></div>
+<section class="card">
+  <form method="post" class="grid-3">
+    <label>{{ t('common.patient') }} <input name="name" value="{{ form.get('name', '') }}" required></label>
+    <label>{{ t('common.phone') }} <input name="phone" value="{{ form.get('phone', '') }}" required></label>
+    <label>{{ t('common.email') }} <input name="email" type="email" value="{{ form.get('email', '') }}"></label>
+    <label>{{ t('common.notes') }} <input name="notes" value="{{ form.get('notes', '') }}"></label>
+    <button type="submit">{{ t('common.save') }}</button>
+  </form>
+</section>
+{% endblock %}

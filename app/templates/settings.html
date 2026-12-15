@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t('nav.settings') }}</h1>
+  <p>{{ t('settings.lede') }}</p>
+</div>
+<section class="card">
+  <form method="post" class="grid-3">
+    <label>{{ t('common.business_name') }} <input name="business_name" value="{{ values.business_name }}" required></label>
+    <label>{{ t('common.phone') }} <input name="phone" value="{{ values.phone }}"></label>
+    <label>{{ t('common.email') }} <input name="email" type="email" value="{{ values.email }}"></label>
+    <label>{{ t('common.address') }} <input name="address" value="{{ values.address }}"></label>
+    <label>{{ t('common.vat_number') }} <input name="vat_number" value="{{ values.vat_number }}"></label>
+    <label>{{ t('common.tax_rate') }} <input name="tax_rate" inputmode="decimal" value="{{ values.tax_rate }}"></label>
+    <label>{{ t('common.country') }}
+      <select name="country">
+        {% for code, entry in countries.items() %}
+        <option value="{{ code }}" {{ 'selected' if values.country == code }}>{{ entry.name_ar if lang == 'ar' else entry.name_en }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>{{ t('common.currency') }}
+      <select name="currency">
+        {% for code in currencies %}
+        <option value="{{ code }}" {{ 'selected' if values.currency == code }}>{{ code }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>{{ t('common.calendar') }}
+      <select name="calendar">
+        {% for code in calendars %}
+        <option value="{{ code }}" {{ 'selected' if values.calendar == code }}>{{ t('common.calendar_' + code) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">{{ t('common.save') }}</button>
+  </form>
+  <p class="fine">{{ t('settings.locale_lede') }}</p>
+  <p class="fine">Country defaults are examples, last checked December 2026. The rate above is what this workspace uses; check the current rate before relying on it.</p>
+  <div class="filters no-print">
+    <a class="btn ghost" href="{{ url_for('activity_log') }}">{{ t('nav.activity') }}</a>
+    <a class="btn ghost" href="{{ url_for('download_backup') }}">{{ t('common.download_backup') }}</a>
+  </div>
+</section>
+{% endblock %}

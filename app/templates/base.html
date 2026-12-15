@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('app.name') }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('dashboard') if user else url_for('landing') }}">
+        <span class="brand-mark">م</span>
+        <span class="brand-text">{{ t('app.name') }}</span>
+      </a>
+      {% if request.endpoint in ('landing', 'pricing') %}
+      <nav class="nav">
+        <a href="{{ url_for('pricing') }}" class="{{ 'active' if request.endpoint == 'pricing' }}">{{ t('nav.billing') }}</a>
+        {% if user %}<a href="{{ url_for('dashboard') }}">{{ t('nav.dashboard') }}</a>{% endif %}
+        <a href="{{ url_for('demo') }}">{{ t('common.try_demo') }}</a>
+      </nav>
+      {% elif user %}
+      <nav class="nav">
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">{{ t('nav.dashboard') }}</a>
+        <a href="{{ url_for('calendar_view') }}" class="{{ 'active' if request.endpoint == 'calendar_view' }}">{{ t('nav.calendar') }}</a>
+        <a href="{{ url_for('bookings') }}" class="{{ 'active' if request.endpoint in ('bookings', 'booking_detail', 'new_booking') }}">{{ t('nav.bookings') }}</a>
+        <a href="{{ url_for('patients') }}" class="{{ 'active' if request.endpoint in ('patients', 'patient_detail', 'new_patient') }}">{{ t('nav.patients') }}</a>
+        <a href="{{ url_for('services') }}" class="{{ 'active' if request.endpoint in ('services', 'new_service') }}">{{ t('nav.services') }}</a>
+        <a href="{{ url_for('branches') }}" class="{{ 'active' if request.endpoint in ('branches', 'new_branch') }}">{{ t('nav.branches') }}</a>
+        <a href="{{ url_for('reminders') }}" class="{{ 'active' if request.endpoint == 'reminders' }}">{{ t('nav.reminders') }}</a>
+        <a href="{{ url_for('billing') }}" class="{{ 'active' if request.endpoint == 'billing' }}">{{ t('nav.billing') }}</a>
+        <a href="{{ url_for('business_settings') }}" class="{{ 'active' if request.endpoint == 'business_settings' }}">{{ t('nav.settings') }}</a>
+      </nav>
+      {% endif %}
+      <div class="topbar-side">
+        <a class="lang-switch" href="{{ url_for('set_lang', code='ar' if lang == 'en' else 'en') }}">
+          {{ 'العربية' if lang == 'en' else 'English' }}
+        </a>
+        {% if user %}
+        <span class="who">{{ business.business_name }}</span>
+        <a class="link-quiet" href="{{ url_for('logout') }}">{{ t('nav.logout') }}</a>
+        {% else %}
+        <a class="link-quiet" href="{{ url_for('login') }}">{{ t('nav.login') }}</a>
+        <a class="btn small" href="{{ url_for('signup') }}">{{ t('nav.signup') }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="{% block main_class %}page{% endblock %}">
+    {% if is_demo %}
+    <p class="flash ok no-print demo-banner">{{ t('demo.banner') }}</p>
+    {% endif %}
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ category }} no-print">{{ t(message) if message.startswith(('error.', 'state.')) else message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer no-print">
+    {% block footer %}
+    {{ t('app.name') }} &middot; {{ t('app.tagline') }} &middot; demo build
+    {% endblock %}
+  </footer>
+</body>
+</html>

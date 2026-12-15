@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t('book.title') }}</h1>
+  <p>{{ t('book.count', n=page.total) }}</p>
+</div>
+
+<div class="filters">
+  <form method="get" class="search">
+    <input name="q" value="{{ search }}" placeholder="{{ t('common.search') }}: {{ t('common.patient') }}">
+    <select name="status">
+      <option value="">{{ t('common.status') }}: {{ t('common.all') }}</option>
+      {% for key in statuses %}
+      <option value="{{ key }}" {{ 'selected' if status_filter == key }}>{{ t('status.' + key) }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">{{ t('common.search') }}</button>
+  </form>
+  <a class="btn ghost" href="{{ url_for('export_bookings') }}">{{ t('common.export') }}</a>
+  <a class="btn" href="{{ url_for('new_booking') }}">{{ t('book.new') }}</a>
+</div>
+
+<section class="card">
+  {% if bookings %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>{{ t('common.patient') }}</th><th>{{ t('book.when') }}</th><th>{{ t('common.service') }}</th><th>{{ t('common.branch') }}</th><th>{{ t('common.status') }}</th><th class="right">{{ t('common.balance') }}</th></tr></thead>
+      <tbody>
+        {% for row in bookings %}
+        <tr>
+          <td class="mono">{{ row.id }}</td>
+          <td><a href="{{ url_for('booking_detail', booking_id=row.id) }}">{{ row.patient_name }}</a></td>
+          <td class="mono">{{ row.starts_at }}</td>
+          <td>{{ row.service_name }}</td>
+          <td>{{ row.branch_name }}</td>
+          <td><span class="badge {{ 'ok' if row.status == 'completed' else ('warn' if row.status in ('arrived', 'confirmed') else ('bad' if row.status == 'no_show' else '')) }}">{{ t('status.' + row.status) }}</span></td>
+          <td class="right mono">{{ money(row.price_cents) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_pager.html" %}
+  {% else %}
+  <p class="empty">{{ t('book.none') }}</p>
+  {% endif %}
+</section>
+{% endblock %}

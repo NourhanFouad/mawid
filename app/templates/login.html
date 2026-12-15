@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth card">
+  <h1>{{ t('nav.login') }}</h1>
+  <form method="post" class="stack">
+    <label>Username <input name="username" required autocomplete="username"></label>
+    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+    <button type="submit">{{ t('nav.login') }}</button>
+  </form>
+  <p class="fine">{{ t('auth.no_account') }} <a href="{{ url_for('signup') }}">{{ t('nav.signup') }}</a></p>
+  <p class="fine"><a href="{{ url_for('demo') }}">{{ t('common.try_demo') }}</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body_class %}marketing{% endblock %}
+{% block main_class %}marketing-page{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>{{ t('nav.billing') }}</h1>
+  <p>{{ t('common.start_free') }}</p>
+</section>
+
+<div class="plans wide">
+  {% for key, plan in plans.items() %}
+  <div class="plan {{ 'featured' if key == 'starter' }}">
+    <h3>{{ t('plan.' + key) }}</h3>
+    <p class="price">{{ t('common.free') if plan.price_cents == 0 else 'EGP %d'|format(plan.price_cents // 100) }}{% if plan.price_cents %} <span>{{ t('common.per_month') }}</span>{% endif %}</p>
+    <ul>
+      <li>{{ plan.branches if plan.branches < 1000 else t('common.unlimited') }} {{ t('common.branches') }}</li>
+      <li>{{ plan.services if plan.services < 1000 else t('common.unlimited') }} {{ t('common.services') }}</li>
+      <li>{{ plan.bookings if plan.bookings < 100000 else t('common.unlimited') }} {{ t('common.bookings_month') }}</li>
+      <li>{{ t('land.f3') }}</li>
+      <li>CSV, {{ t('nav.activity') }}</li>
+    </ul>
+    <a class="btn {{ 'ghost' if key != 'starter' }}" href="{{ url_for('signup') }}">{{ t('nav.signup') }}</a>
+  </div>
+  {% endfor %}
+</div>
+<p class="fine">{{ t('common.mock') }}</p>
+{% endblock %}

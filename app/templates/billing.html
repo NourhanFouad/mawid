@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t('nav.billing') }}</h1>
+  <p>{{ t('billing.mock') }}</p>
+</div>
+
+<div class="plans wide">
+  {% for key, plan in plans.items() %}
+  <div class="plan {{ 'featured' if key == current }}">
+    <h3>{{ t('plan.' + key) }}{% if key == current %} <span class="badge ok">{{ t('common.current') }}</span>{% endif %}</h3>
+    <p class="price">{{ t('common.free') if plan.price_cents == 0 else 'EGP %d'|format(plan.price_cents // 100) }}{% if plan.price_cents %} <span>{{ t('common.per_month') }}</span>{% endif %}</p>
+    <ul>
+      <li>{{ plan.branches if plan.branches < 1000 else t('common.unlimited') }} {{ t('common.branches') }}</li>
+      <li>{{ plan.services if plan.services < 1000 else t('common.unlimited') }} {{ t('common.services') }}</li>
+      <li>{{ plan.bookings if plan.bookings < 100000 else t('common.unlimited') }} {{ t('common.bookings_month') }}</li>
+    </ul>
+    {% if key != current %}
+    <form method="post">
+      <input type="hidden" name="plan" value="{{ key }}">
+      <button type="submit" class="ghost">{{ t('common.switch_to') }} {{ t('plan.' + key) }}</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>{{ t('dash.plan_usage') }}</h2></div>
+  <div class="usage">
+    <div><span>{{ t('common.branches') }}: {{ usage.branches }} / {{ usage.branches_limit }}</span>
+      <div class="meter"><span style="width: {{ (usage.branches / usage.branches_limit * 100) | round(1) }}%"></span></div></div>
+    <div><span>{{ t('common.services') }}: {{ usage.services }} / {{ usage.services_limit }}</span>
+      <div class="meter"><span style="width: {{ (usage.services / usage.services_limit * 100) | round(1) }}%"></span></div></div>
+    <div><span>{{ t('common.bookings_month') }}: {{ usage.bookings }} / {{ usage.bookings_limit }}</span>
+      <div class="meter"><span style="width: {{ (usage.bookings / usage.bookings_limit * 100) | round(1) }}%"></span></div></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ t('common.plan_changes') }}</h2></div>
+  {% if history %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('activity.when') }}</th><th>{{ t('nav.billing') }}</th></tr></thead>
+      <tbody>
+        {% for row in history %}
+        <tr><td class="mono">{{ row.at.replace('T', ' ') }}</td><td>{{ t('plan.' + row.plan) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">{{ t('common.none') }}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاتورة | Fawtara — فواتير وضريبة للأعمال الصغيرة</title>
+<meta name="description" content="فاتورة: مساحة عمل لكل نشاط، فواتير بضريبة القيمة المضافة، متابعة الدفعات والمتأخرات، عربية أولًا مع تبديل إلى الإنجليزية.">
+<style>
+  :root {
+    --accent: #0d6b5f;
+    --accent-strong: #0a5449;
+    --ink: #12211f;
+    --muted: #5d6f6c;
+    --line: #dbe4e2;
+    --bg: #f6f8f7;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 "Segoe UI", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.top {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 5;
+  }
+  .top .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--ink); }
+  .mark {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-weight: 700;
+  }
+  .top nav { margin-inline-start: auto; display: flex; gap: 16px; align-items: center; font-size: 15px; }
+  .top .wrap { gap: 10px; }
+  .top nav a { text-decoration: none; color: var(--muted); }
+  .top nav a:hover { color: var(--accent); }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; white-space: nowrap;
+  }
+  .btn:hover { background: var(--accent-strong); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .hero { padding: 56px 0 24px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .04em; margin: 0 0 12px; }
+  h1 { font-size: 40px; line-height: 1.25; margin: 0 0 16px; }
+  .lede { color: var(--muted); font-size: 18px; margin: 0 0 24px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .fine { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .shot { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(18,33,31,.08); }
+  .shot img { display: block; width: 100%; }
+  section { padding: 40px 0; }
+  h2 { font-size: 26px; margin: 0 0 18px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .plan h3 { margin: 0 0 6px; }
+  .price { font-size: 26px; font-weight: 700; margin: 6px 0 14px; }
+  .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .plan ul { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 15px; }
+  .plan li { margin-bottom: 6px; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; border: 1px solid var(--line); border-radius: 12px; display: block; background: #fff; }
+  .gallery figcaption { color: var(--muted); font-size: 13px; padding-top: 8px; }
+  .english { direction: ltr; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .english h2 { font-size: 22px; }
+  .english p, .english li { color: var(--muted); }
+  .note { background: #fff8e6; border: 1px solid #f0dfae; border-radius: 12px; padding: 16px 18px; color: #6b5316; font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 860px) {
+    .hero, .grid3, .plans, .gallery { grid-template-columns: 1fr; }
+    h1 { font-size: 30px; }
+    .top nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">ف</span> <span>فاتورة</span></a>
+    <nav>
+      <a href="#what">ما يفعله</a>
+      <a href="#plans">الخطط</a>
+      <a href="#shots">من داخل المنتج</a>
+      <a class="btn" href="https://github.com/NourhanFouad/fawtara">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">فواتير وضريبة قيمة مضافة للأعمال الصغيرة</p>
+        <h1>فواتير عربية، ضريبة مضبوطة، ودفعات تعرف مكانها.</h1>
+        <p class="lede">مساحة عمل لكل نشاط، عربية أولًا مع تبديل إلى الإنجليزية، ضريبة تُحسب على كل فاتورة وتُطبع في سطر مستقل، ولوحة تُظهر ما دخل وما تأخر.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/NourhanFouad/fawtara">شاهد الكود</a>
+          <a class="btn ghost" href="https://github.com/NourhanFouad/fawtara#run-it">شغّله عندك</a>
+        </div>
+        <p class="fine">نسخة عرض توضيحي: الاشتراك وهمي وموسوم، والبيانات تجريبية، وليست للفواتير الحقيقية.</p>
+      </div>
+      <div class="shot"><img src="img/dashboard-ar.png" alt="لوحة فاتورة بالعربية: المستحق، المتأخر، المحصّل هذا الشهر، ورسم آخر ستة أشهر"></div>
+    </section>
+
+    <section id="what">
+      <h2>ما يفعله</h2>
+      <div class="grid3">
+        <article class="card">
+          <h3>مساحة عمل لكل نشاط</h3>
+          <p>عملاء وفواتير ودفعات وإعدادات وسجل نشاط، كلها داخل مساحة النشاط. نشاط لا يرى بيانات نشاط آخر.</p>
+        </article>
+        <article class="card">
+          <h3>أدوار واضحة</h3>
+          <p>المالك يدير الإعدادات والخطة والسجل والنسخ الاحتياطي، والموظف يعمل على الفواتير والعملاء والدفعات فقط.</p>
+        </article>
+        <article class="card">
+          <h3>ضريبة مضبوطة</h3>
+          <p>النسبة تُحدَّد لكل نشاط وتُثبَّت على كل فاتورة، وتظهر في سطر مستقل على المستند المطبوع.</p>
+        </article>
+        <article class="card">
+          <h3>دفعات ومتأخرات</h3>
+          <p>إصدار، ثم تسجيل دفعة نقدًا أو تحويلًا أو ببطاقة، مع حالات: مسودة، مرسلة، مدفوعة جزئيًا، مدفوعة، متأخرة.</p>
+        </article>
+        <article class="card">
+          <h3>تصدير ونسخ احتياطي</h3>
+          <p>تصدير الفواتير والعملاء إلى CSV يفتح في Excel بالعربية، ونسخة احتياطية بقاعدة البيانات بضغطة واحدة.</p>
+        </article>
+        <article class="card">
+          <h3>سجل نشاط</h3>
+          <p>من أنشأ الفاتورة، ومن أصدرها، ومن سجّل الدفعة، ومتى تغيّرت الخطة أو الإعدادات.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="plans">
+      <h2>الخطط</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>مجاني</h3>
+          <p class="price">مجانًا</p>
+          <ul>
+            <li>٥ عملاء</li>
+            <li>١٠ فواتير شهريًا</li>
+            <li>عربية وإنجليزية، ضريبة، تصدير</li>
+          </ul>
+        </div>
+        <div class="plan featured">
+          <h3>أساسي</h3>
+          <p class="price">EGP 290 <span>/شهريًا</span></p>
+          <ul>
+            <li>١٠٠ عميل</li>
+            <li>٢٠٠ فاتورة شهريًا</li>
+            <li>عربية وإنجليزية، ضريبة، تصدير</li>
+            <li>سجل نشاط ونسخ احتياطي</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>احترافي</h3>
+          <p class="price">EGP 790 <span>/شهريًا</span></p>
+          <ul>
+            <li>عملاء بلا حدود</li>
+            <li>فواتير بلا حدود</li>
+            <li>كل ما في الأساسي</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">الاشتراك في هذه النسخة وهمي وموسوم بوضوح: لا تُخصم مبالغ ولا تُطلب بطاقة.</p>
+    </section>
+
+    <section id="shots">
+      <h2>من داخل المنتج</h2>
+      <div class="gallery">
+        <figure>
+          <img src="img/invoices-ar.png" alt="قائمة الفواتير بالعربية مع الحالة والمتبقي">
+          <figcaption>قائمة الفواتير: بحث، فلترة بالحالة، والمتبقي لكل فاتورة.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/invoice-ar.png" alt="فاتورة مطبوعة بالعربية بضريبة القيمة المضافة">
+          <figcaption>الفاتورة المطبوعة: بيانات النشاط، بنود بالعربية، والضريبة في سطر مستقل.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/pricing-ar.png" alt="شاشة الخطط والاشتراك">
+          <figcaption>الخطط داخل المنتج، مع حدود مطبّقة فعليًا على الإنشاء.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/dashboard-en.png" alt="English dashboard of the same workspace">
+          <figcaption>English switch on the same workspace: every screen, both directions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="english">
+        <h2>Fawtara — invoicing and VAT for small businesses</h2>
+        <p>One workspace per business. Arabic first, right to left, with an English switch on every screen. Invoices numbered per workspace and year, VAT at the business's own rate snapshotted on each invoice and printed as its own line, payments in cash, by bank or card, and a dashboard of what is owed, what is late and what came in this month.</p>
+        <p>Tenant isolation, roles, plan limits, CSV export and the audit log are real. Billing is a clearly marked mock: no card is taken and no money moves. There is no e-invoicing submission and nothing is emailed to a client. The hosted copy reseeds itself and is not a place for real invoices.</p>
+        <p><a href="https://github.com/NourhanFouad/fawtara">Source, tests and setup on GitHub</a></p>
+      </div>
+    </section>
+
+    <section>
+      <p class="note">هذه نسخة عرض توضيحي (demo build). البيانات المعروضة تجريبية بالكامل، والاشتراك وهمي، ولا يوجد ربط بالمنظومة الضريبية.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">فاتورة &middot; فواتير وضريبة قيمة مضافة للأعمال الصغيرة &middot; نسخة عرض توضيحي</div>
+</footer>
+</body>
+</html>

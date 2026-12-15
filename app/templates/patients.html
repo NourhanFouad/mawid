@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t('patient.title') }}</h1>
+  <p>{{ t('patient.count', n=page.total) }}</p>
+</div>
+<div class="filters">
+  <form method="get" class="search">
+    <input name="q" value="{{ search }}" placeholder="{{ t('common.search') }}: {{ t('common.patient') }}">
+    <button type="submit">{{ t('common.search') }}</button>
+  </form>
+  <a class="btn ghost" href="{{ url_for('export_patients') }}">{{ t('common.export') }}</a>
+  <a class="btn" href="{{ url_for('new_patient') }}">{{ t('patient.new') }}</a>
+</div>
+<section class="card">
+  {% if patients %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>{{ t('common.patient') }}</th><th>{{ t('common.phone') }}</th><th>{{ t('common.email') }}</th><th>{{ t('common.notes') }}</th></tr></thead>
+      <tbody>
+        {% for row in patients %}
+        <tr>
+          <td class="mono">{{ row.id }}</td>
+          <td><a href="{{ url_for('patient_detail', patient_id=row.id) }}">{{ row.name }}</a></td>
+          <td class="mono">{{ row.phone }}</td>
+          <td class="mono">{{ row.email }}</td>
+          <td class="muted">{{ row.notes }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "_pager.html" %}
+  {% else %}<p class="empty">{{ t('patient.none') }}</p>{% endif %}
+</section>
+{% endblock %}

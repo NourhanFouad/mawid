@@ -1,0 +1,7 @@
+{% if page.pages > 1 %}
+<nav class="pager no-print">
+  {% if page.has_prev %}<a href="{{ url_for(request.endpoint, page=page.page - 1, status=status_filter, q=search) }}">&larr;</a>{% endif %}
+  <span>{{ page.page }} / {{ page.pages }}</span>
+  {% if page.has_next %}<a href="{{ url_for(request.endpoint, page=page.page + 1, status=status_filter, q=search) }}">&rarr;</a>{% endif %}
+</nav>
+{% endif %}

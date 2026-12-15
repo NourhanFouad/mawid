@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t('nav.dashboard') }}</h1>
+  <p>{{ business.business_name }} &middot; {{ date_label(today) }}</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><span class="label">{{ t('dash.today') }}</span><span class="value">{{ summary.total }}</span></div>
+  <div class="kpi"><span class="label">{{ t('dash.taken') }}</span><span class="value">{{ money(summary.taken_cents) }}</span></div>
+  <div class="kpi"><span class="label">{{ t('dash.upcoming') }}</span><span class="value">{{ summary.upcoming }}</span></div>
+  <div class="kpi"><span class="label">{{ t('dash.no_shows') }}</span><span class="value">{{ summary.no_shows }}</span></div>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>{{ t('dash.series') }}</h2>
+  </div>
+  <div class="chart" dir="ltr" role="img" aria-label="{{ t('dash.series') }}">
+    {% set peak = series | map(attribute='bookings') | max %}
+    {% for point in series %}
+    <div class="chart-col" title="{{ point.day }}: {{ point.bookings }}">
+      <div class="bars"><span class="bar invoiced" style="height: {{ (point.bookings / (peak or 1) * 100) | round(1) }}%"></span></div>
+      <span class="chart-label">{{ point.label }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>{{ t('nav.bookings') }}</h2>
+    <a class="muted" href="{{ url_for('bookings') }}">{{ t('common.all') }}</a>
+  </div>
+  {% if todays %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('common.time') }}</th><th>{{ t('common.patient') }}</th><th>{{ t('common.service') }}</th><th>{{ t('common.branch') }}</th><th>{{ t('common.status') }}</th><th class="right">{{ t('common.price') }}</th></tr></thead>
+      <tbody>
+        {% for row in todays %}
+        <tr>
+          <td class="mono">{{ row.starts_at[11:] }}</td>
+          <td><a href="{{ url_for('booking_detail', booking_id=row.id) }}">{{ row.patient_name }}</a></td>
+          <td>{{ row.service_name }}</td>
+          <td>{{ row.branch_name }}</td>
+          <td><span class="badge {{ 'ok' if row.status == 'completed' else ('warn' if row.status in ('arrived', 'confirmed') else ('bad' if row.status == 'no_show' else '')) }}">{{ t('status.' + row.status) }}</span></td>
+          <td class="right mono">{{ money(row.price_cents) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">{{ t('book.none') }}</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ t('dash.plan_usage') }}</h2><a class="muted" href="{{ url_for('billing') }}">{{ t('nav.billing') }}</a></div>
+  <div class="usage">
+    <div><span>{{ t('common.branches') }}: {{ usage.branches }} / {{ usage.branches_limit }}</span>
+      <div class="meter"><span style="width: {{ (usage.branches / usage.branches_limit * 100) | round(1) }}%"></span></div></div>
+    <div><span>{{ t('common.services') }}: {{ usage.services }} / {{ usage.services_limit }}</span>
+      <div class="meter"><span style="width: {{ (usage.services / usage.services_limit * 100) | round(1) }}%"></span></div></div>
+    <div><span>{{ t('common.bookings_month') }}: {{ usage.bookings }} / {{ usage.bookings_limit }}</span>
+      <div class="meter"><span style="width: {{ (usage.bookings / usage.bookings_limit * 100) | round(1) }}%"></span></div></div>
+  </div>
+</section>
+{% endblock %}

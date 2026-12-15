@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>{{ t('branch.new') }}</h1></div>
+<section class="card">
+  <form method="post" class="grid-3">
+    <label>{{ t('common.branch') }} <input name="name" value="{{ form.get('name', '') }}" required></label>
+    <label>{{ t('common.address') }} <input name="address" value="{{ form.get('address', '') }}"></label>
+    <label>{{ t('common.phone') }} <input name="phone" value="{{ form.get('phone', '') }}"></label>
+    <label>{{ t('branch.open') }} <input type="time" name="open_hour" value="{{ form.get('open_hour', '10:00') }}" required></label>
+    <label>{{ t('branch.close') }} <input type="time" name="close_hour" value="{{ form.get('close_hour', '20:00') }}" required></label>
+    <label>{{ t('branch.slot') }} <input name="slot_minutes" type="number" min="5" max="240" value="{{ form.get('slot_minutes', 30) }}" required></label>
+    <button type="submit">{{ t('common.save') }}</button>
+  </form>
+</section>
+{% endblock %}

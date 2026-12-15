@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ patient.name }}</h1>
+  <p>{{ patient.phone }}{% if patient.email %} · {{ patient.email }}{% endif %}</p>
+</div>
+{% if patient.notes %}<p class="fine">{{ patient.notes }}</p>{% endif %}
+<section class="card">
+  <div class="card-head"><h2>{{ t('patient.history') }}</h2><a class="muted" href="{{ url_for('new_booking') }}">{{ t('book.new') }}</a></div>
+  {% if history %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('book.when') }}</th><th>{{ t('common.service') }}</th><th>{{ t('common.branch') }}</th><th>{{ t('common.status') }}</th><th class="right">{{ t('common.price') }}</th></tr></thead>
+      <tbody>
+        {% for row in history %}
+        <tr>
+          <td class="mono">{{ row.starts_at }}</td>
+          <td><a href="{{ url_for('booking_detail', booking_id=row.id) }}">{{ row.service_name }}</a></td>
+          <td>{{ row.branch_name }}</td>
+          <td>{{ t('status.' + row.status) }}</td>
+          <td class="right mono">{{ money(row.price_cents) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">{{ t('book.none') }}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth card">
+  <h1>{{ t('nav.signup') }}</h1>
+  <p class="fine">{{ t('auth.each_workspace') }}</p>
+  <form method="post" class="stack">
+    <label>{{ t('common.business_name') }} <input name="workspace" required></label>
+    <label>{{ t('common.country') }}
+      <select name="country">
+        {% for code, entry in countries.items() %}
+        <option value="{{ code }}">{{ entry.name_ar if lang == 'ar' else entry.name_en }} ({{ entry.currency }}, {{ entry.vat }}%)</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Username <input name="username" required autocomplete="username"></label>
+    <label>Password <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <input type="hidden" name="lang" value="{{ lang }}">
+    <button type="submit">{{ t('nav.signup') }}</button>
+  </form>
+</section>
+{% endblock %}

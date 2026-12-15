@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t('reminder.title') }}</h1>
+  <p>{{ t('reminder.mock') }}</p>
+</div>
+<section class="card">
+  {% if reminders %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ t('reminder.due') }}</th><th>{{ t('common.patient') }}</th><th>{{ t('reminder.channel') }}</th><th>{{ t('book.when') }}</th><th>{{ t('reminder.state') }}</th><th></th></tr></thead>
+      <tbody>
+        {% for row in reminders %}
+        <tr>
+          <td class="mono">{{ row.due_at }}</td>
+          <td>{{ row.patient_name }} <span class="muted mono">{{ row.patient_phone }}</span></td>
+          <td>{{ row.channel }}</td>
+          <td class="mono">{{ row.starts_at }}</td>
+          <td><span class="badge {{ 'ok' if row.status == 'queued' else ('warn' if row.status == 'pending' else '') }}">{{ t('reminder.' + row.status) }}</span></td>
+          <td class="right no-print">
+            <form method="post" action="{{ url_for('reminder_action', reminder_id=row.id, status='queued') }}" class="inline"><button type="submit" class="ghost small">{{ t('reminder.queue') }}</button></form>
+            <form method="post" action="{{ url_for('reminder_action', reminder_id=row.id, status='skipped') }}" class="inline"><button type="submit" class="ghost small">{{ t('reminder.skip') }}</button></form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">{{ t('reminder.none') }}</p>{% endif %}
+</section>
+{% endblock %}

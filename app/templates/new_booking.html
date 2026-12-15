@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ t('book.new') }}</h1>
+  <p>{{ t('land.f2p') }}</p>
+</div>
+
+<section class="card">
+  <form method="post" class="grid-3">
+    <label>{{ t('book.pick_branch') }}
+      <select name="branch_id" required>
+        {% for row in branches %}<option value="{{ row.id }}">{{ row.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>{{ t('book.pick_service') }}
+      <select name="service_id" required>
+        {% for row in services %}<option value="{{ row.id }}">{{ row.name }} — {{ money(row.price_cents) }} ({{ row.duration_minutes }} {{ t('common.minutes') }})</option>{% endfor %}
+      </select>
+    </label>
+    <label>{{ t('book.pick_patient') }}
+      <select name="patient_id" required>
+        {% for row in patients %}<option value="{{ row.id }}">{{ row.name }} · {{ row.phone }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>{{ t('book.day') }} <input type="date" name="day" value="{{ form.get('day', today.isoformat()) }}" required></label>
+    <label>{{ t('book.slot') }} <input type="time" name="slot" value="{{ form.get('slot', '10:00') }}" required></label>
+    <label>{{ t('book.note') }} <input name="note" value="{{ form.get('note', '') }}"></label>
+    <button type="submit">{{ t('book.new') }}</button>
+  </form>
+  {% if not patients or not services or not branches %}
+  <p class="fine">{{ t('book.none') }}</p>
+  {% endif %}
+</section>
+{% endblock %}
